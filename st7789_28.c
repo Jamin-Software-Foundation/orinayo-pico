@@ -26,14 +26,15 @@ enum {
 enum {
     ST7789_SWRESET = 0x01,
     ST7789_SLPOUT = 0x11,
-    ST7789_NORON = 0x13,
     ST7789_INVON = 0x21,
     ST7789_DISPON = 0x29,
     ST7789_CASET = 0x2A,
     ST7789_RASET = 0x2B,
     ST7789_RAMWR = 0x2C,
+    ST7789_TEON = 0x35,
     ST7789_MADCTL = 0x36,
     ST7789_COLMOD = 0x3A,
+    ST7789_RAMCTRL = 0xB0,
 };
 
 static const uint8_t font_5x7[59][5] = {
@@ -149,13 +150,12 @@ void st7789_28_init(void) {
 
     write_command(ST7789_SWRESET, NULL, 0);
     sleep_ms(150);
-    write_command(ST7789_SLPOUT, NULL, 0);
-    sleep_ms(120);
 
-    const uint8_t pixel_format = 0x55;
+    const uint8_t pixel_format = 0x05;
     const uint8_t memory_access = 0x70;
+    const uint8_t ram_control[] = {0x00, 0xC0};
+    write_command(ST7789_TEON, NULL, 0);
     write_command(ST7789_COLMOD, &pixel_format, 1);
-    write_command(ST7789_MADCTL, &memory_access, 1);
 
     const uint8_t porch[] = {0x0C, 0x0C, 0x00, 0x33, 0x33};
     const uint8_t gate = 0x35;
@@ -179,13 +179,15 @@ void st7789_28_init(void) {
     write_command(0xC4, &vdvs, 1);
     write_command(0xC6, &frame_rate, 1);
     write_command(0xD0, power, sizeof(power));
+    write_command(ST7789_RAMCTRL, ram_control, sizeof(ram_control));
     write_command(0xE0, gamma_positive, sizeof(gamma_positive));
     write_command(0xE1, gamma_negative, sizeof(gamma_negative));
     write_command(ST7789_INVON, NULL, 0);
-    write_command(ST7789_NORON, NULL, 0);
-    sleep_ms(10);
+    write_command(ST7789_SLPOUT, NULL, 0);
+    sleep_ms(120);
     write_command(ST7789_DISPON, NULL, 0);
     sleep_ms(100);
+    write_command(ST7789_MADCTL, &memory_access, 1);
     gpio_put(LCD_BACKLIGHT_PIN, 1);
 }
 
