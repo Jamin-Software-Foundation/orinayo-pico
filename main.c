@@ -21,6 +21,7 @@
 #include "ble_midi_client.h"
 #include "async_timer.h"
 #include "storage.h"
+#include "display.h"
 #include "looper.h"
 #include "note_scheduler.h"
 #include "pico/stdlib.h"
@@ -601,6 +602,7 @@ int main() {
     hard_assert(rc == PICO_OK);
 		
     board_init();	
+	display_init();
 	
 	multicore_reset_core1();
 	multicore_launch_core1(core1_main);	
@@ -640,6 +642,7 @@ int main() {
 	
     while (true) {
 		tud_task(); // tinyusb device task		
+		display_demo_update();
 		
 		//if (enable_midi_drums) cyw43_arch_gpio_put(CYW43_WL_GPIO_LED_PIN, false);			
 		
