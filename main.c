@@ -155,16 +155,10 @@ static const uint8_t hid_to_led_map[256] = {
 #define UART_RX_PIN 1
 #define GPIO_FUNC_UART 2
 
-// WAV Trigger Pro UART settings
-#define UART_ID_1      uart1
-#define BAUD_RATE_1    57600
-#define UART_TX_PIN_1  4
-#define UART_RX_PIN_1  5
-
 // WAV Trigger I2C Peripheral Block and Pin Mapping
-#define I2C_ID          i2c1
-#define I2C_SDA_PIN     6
-#define I2C_SCL_PIN     7
+#define I2C_ID          i2c0
+#define I2C_SDA_PIN     4
+#define I2C_SCL_PIN     5
 #define I2C_SPEED_HZ    100000     // Standard 100kHz clock speed
 
 // I2C Command Protocol Constants 
