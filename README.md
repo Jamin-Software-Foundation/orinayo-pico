@@ -76,6 +76,13 @@ Select a mode at runtime using a button combination on the controller — no ref
 - A supported Bluetooth input device (see above)
 - *(Optional)* 5-pin DIN connector for hardware UART MIDI input/output
 
+### Pico Display Pack 2.8"
+
+The firmware displays an animated test pattern on the Pimoroni Pico Display Pack 2.8".
+The display uses GP16–GP20. To avoid a pin conflict, connect the external PIO USB
+host's D- to GP2 and D+ to GP3 instead of GP16/GP17. Existing USB host wiring on
+GP16/GP17 must be moved; the Pico's onboard USB device port is unaffected.
+
 ---
 
 ## Quick Start

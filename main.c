@@ -602,6 +602,12 @@ int main() {
     hard_assert(rc == PICO_OK);
 		
     board_init();	
+	// board_init configures PIO USB on GP16/17, which the display needs.
+	// PIO_USB_PINOUT_DMDP puts D- on GP2 and D+ on GP3.
+	pio_usb_configuration_t pio_cfg = PIO_USB_DEFAULT_CONFIG;
+	pio_cfg.pin_dp = 3;
+	pio_cfg.pinout = PIO_USB_PINOUT_DMDP;
+	hard_assert(tuh_configure(BOARD_TUH_RHPORT, TUH_CFGID_RPI_PIO_USB_CONFIGURATION, &pio_cfg));
 	display_init();
 	
 	multicore_reset_core1();

@@ -94,8 +94,6 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
     # Ensure PIO-USB tells TinyUSB it handles the Host side
     CFG_TUH_RPI_PIO_USB=1
     PIO_USB_USE_TINYUSB=1
-    PICO_DEFAULT_PIO_USB_DP_PIN=17	
-	
 	# Overrides the small default pool to allow full QMK composite profiles	
     PIO_USB_EP_POOL_SIZE=32   
 )
